@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VeloraX — Community & Economy Proposal</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0b0f;
+    --surface: #111318;
+    --border: #1e2130;
+    --accent: #7c5cfc;
+    --accent-soft: rgba(124, 92, 252, 0.12);
+    --gold: #f5c842;
+    --gold-soft: rgba(245, 200, 66, 0.1);
+    --green: #3ddba0;
+    --green-soft: rgba(61, 219, 160, 0.1);
+    --red: #ff5e5e;
+    --text: #e8eaf0;
+    --muted: #6b7280;
+    --card: #13151d;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 15px;
+    line-height: 1.7;
+    padding: 0 16px 80px;
+  }
+
+  /* HEADER */
+  .header {
+    border-bottom: 1px solid var(--border);
+    padding: 48px 0 36px;
+    max-width: 720px;
+    margin: 0 auto;
+  }
+
+  .badge {
+    display: inline-block;
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    background: var(--accent-soft);
+    border: 1px solid rgba(124, 92, 252, 0.3);
+    border-radius: 4px;
+    padding: 4px 10px;
+    margin-bottom: 20px;
+  }
+
+  h1 {
+    font-size: clamp(28px, 6vw, 44px);
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    margin-bottom: 16px;
+  }
+
+  h1 span {
+    background: linear-gradient(135deg, #7c5cfc, #3ddba0);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .subtitle {
+    color: var(--muted);
+    font-size: 15px;
+    max-width: 540px;
+  }
+
+  .meta {
+    display: flex;
+    gap: 24px;
+    margin-top: 24px;
+    flex-wrap: wrap;
+  }
+
+  .meta-item {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  .meta-item span {
+    color: var(--text);
+    font-weight: 700;
+  }
+
+  /* MAIN */
+  .main { max-width: 720px; margin: 0 auto; }
+
+  /* SECTION */
+  .section { margin-top: 56px; }
+
+  .section-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 12px;
+  }
+
+  h2 {
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    margin-bottom: 20px;
+  }
+
+  p { color: #bcc1ce; margin-bottom: 14px; }
+
+  /* CARDS */
+  .cards { display: flex; flex-direction: column; gap: 12px; margin-top: 16px; }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
+    transition: border-color 0.2s;
+  }
+
+  .card:hover { border-color: var(--accent); }
+
+  .card-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    margin-bottom: 10px;
+  }
+
+  .icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+
+  .icon-purple { background: var(--accent-soft); }
+  .icon-gold { background: var(--gold-soft); }
+  .icon-green { background: var(--green-soft); }
+  .icon-red { background: rgba(255, 94, 94, 0.1); }
+
+  .card-title {
+    font-weight: 600;
+    font-size: 15px;
+    margin-bottom: 2px;
+  }
+
+  .card-tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  .card p { margin-bottom: 0; font-size: 14px; }
+
+  .fix-box {
+    background: var(--accent-soft);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 6px 6px 0;
+    padding: 10px 14px;
+    margin-top: 12px;
+    font-size: 13px;
+    color: #c4b8ff;
+  }
+
+  /* ECONOMY FLOW */
+  .flow {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+    margin-top: 20px;
+  }
+
+  .flow-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 20px;
+    font-family: 'Space Mono', monospace;
+  }
+
+  .flow-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .flow-step {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    position: relative;
+  }
+
+  .flow-step:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    left: 17px;
+    top: 36px;
+    bottom: -2px;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--accent), transparent);
+  }
+
+  .flow-dot {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 2px solid var(--accent);
+    background: var(--accent-soft);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    flex-shrink: 0;
+    margin-bottom: 20px;
+  }
+
+  .flow-content { padding-top: 6px; }
+  .flow-content strong { font-size: 14px; display: block; margin-bottom: 2px; }
+  .flow-content span { font-size: 13px; color: var(--muted); }
+
+  /* TOKEN TABLE */
+  .token-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 16px;
+  }
+
+  .token-row {
+    display: grid;
+    grid-template-columns: auto 1fr 1fr;
+    gap: 12px;
+    align-items: center;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 18px;
+  }
+
+  .token-emoji { font-size: 20px; }
+
+  .token-name { font-weight: 600; font-size: 14px; }
+  .token-earn { font-size: 12px; color: var(--green); }
+  .token-spend { font-size: 12px; color: var(--gold); }
+
+  .token-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-bottom: 3px;
+    letter-spacing: 0.06em;
+  }
+
+  /* HIGHLIGHT BOX */
+  .highlight {
+    background: linear-gradient(135deg, rgba(124,92,252,0.08), rgba(61,219,160,0.06));
+    border: 1px solid rgba(124, 92, 252, 0.25);
+    border-radius: 12px;
+    padding: 24px;
+    margin-top: 20px;
+  }
+
+  .highlight h3 {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 12px;
+    color: var(--accent);
+  }
+
+  .highlight ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .highlight ul li {
+    font-size: 14px;
+    color: #bcc1ce;
+    padding-left: 20px;
+    position: relative;
+  }
+
+  .highlight ul li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-weight: 700;
+  }
+
+  /* DIVIDER */
+  .divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 48px 0 0;
+  }
+
+  /* FOOTER */
+  .footer {
+    margin-top: 48px;
+    padding-top: 32px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .footer-name {
+    font-size: 16px;
+    font-weight: 600;
+  }
+
+  .footer-handle {
+    font-family: 'Space Mono', monospace;
+    font-size: 12px;
+    color: var(--accent);
+  }
+
+  .footer-note {
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+
+  /* LOOP DIAGRAM */
+  .loop {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+    margin-top: 20px;
+    text-align: center;
+  }
+
+  .loop-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 8px 0;
+  }
+
+  .loop-node {
+    background: var(--accent-soft);
+    border: 1px solid rgba(124,92,252,0.3);
+    border-radius: 8px;
+    padding: 8px 14px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  .loop-node.gold {
+    background: var(--gold-soft);
+    border-color: rgba(245,200,66,0.3);
+    color: var(--gold);
+  }
+
+  .loop-node.green {
+    background: var(--green-soft);
+    border-color: rgba(61,219,160,0.3);
+    color: var(--green);
+  }
+
+  .loop-arrow {
+    color: var(--muted);
+    font-size: 18px;
+  }
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="badge">Community Proposal · June 2026</div>
+  <h1>Growing <span>VeloraX</span> —<br>Structure, Trust & Economy</h1>
+  <p class="subtitle">An independent analysis of VeloraX's Discord community with actionable suggestions to improve navigation, engagement, and the internal points economy.</p>
+  <div class="meta">
+    <div class="meta-item">Server · <span>VeloraX</span></div>
+    <div class="meta-item">Members · <span>2,200+</span></div>
+    <div class="meta-item">Prepared by · <span>Qoded</span></div>
+  </div>
+</header>
+
+<main class="main">
+
+  <!-- OVERVIEW -->
+  <section class="section">
+    <div class="section-label">Overview</div>
+    <h2>What VeloraX Is Doing Right</h2>
+    <p>VeloraX has built a genuinely functional community engine. A 3-asset points system, an active quest board, leaderboards, a referral pipeline, and a 2,200-member base is a strong foundation that most early communities never reach.</p>
+    <p>The suggestions in this document are not about fixing something broken — they're about removing friction so the existing engine runs faster and members trust it more.</p>
+  </section>
+
+  <!-- SERVER STRUCTURE -->
+  <section class="section">
+    <div class="section-label">01 · Server Structure</div>
+    <h2>Channels Need a Cleaner Hierarchy</h2>
+    <p>Right now several channels sit at the same visual level when they belong inside a parent category. This makes the sidebar feel overwhelming, especially to new members who haven't learned the layout yet.</p>
+
+    <div class="cards">
+      <div class="card">
+        <div class="card-header">
+          <div class="icon icon-purple">🗂️</div>
+          <div>
+            <div class="card-title">Flatten the sidebar with subcategories</div>
+            <div class="card-tag">Navigation</div>
+          </div>
+        </div>
+        <p>Channels like LOGS, REPORT, STATS, and GUIDES should live inside their parent categories (ENGAGEMENT, SUPPORT) as collapsed subchannels — not as standalone entries at root level.</p>
+        <div class="fix-box">Suggested grouping: ENGAGEMENT → Guides, Logs, Report, Stats · CREATORS HUB → Creator-Profiles, Hub · VIP CAMPAIGNS → Payout, Gold-Logs, Gold-Leaderboard</div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="icon icon-green">📌</div>
+          <div>
+            <div class="card-title">Add a #start-here channel</div>
+            <div class="card-tag">Onboarding</div>
+          </div>
+        </div>
+        <p>New members landing in the server have no clear first step. A pinned #start-here channel with a simple map of the server — what each section is for and how to earn — reduces confusion and dropout.</p>
+        <div class="fix-box">Include: how to earn Gold Points, how Creator Points work, what Velora Token is, and how to withdraw.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUEST CLEANUP -->
+  <section class="section">
+    <div class="section-label">02 · Quest Management</div>
+    <h2>Completed Quests Should Disappear</h2>
+    <p>The QUEST section currently shows a long list of "Completed •" entries. Once a quest is confirmed done, it has no further value in the active feed — it just adds noise.</p>
+
+    <div class="cards">
+      <div class="card">
+        <div class="card-header">
+          <div class="icon icon-red">🧹</div>
+          <div>
+            <div class="card-title">Auto-archive completed quests</div>
+            <div class="card-tag">Quest UX</div>
+          </div>
+        </div>
+        <p>Once a quest is marked confirmed, move it to a read-only #completed-archive channel or delete it entirely. The active QUEST board should only show quests that are open or under review.</p>
+        <div class="fix-box">This makes the board feel alive and active rather than cluttered. New members see real opportunities, not a graveyard of finished tasks.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="icon icon-purple">🧵</div>
+          <div>
+            <div class="card-title">Use threads for quest submissions</div>
+            <div class="card-tag">Quest UX</div>
+          </div>
+        </div>
+        <p>Each quest post should have a dedicated thread for submissions. This keeps proof-of-work organised per quest instead of flooding the main channel.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- GOLD POINTS TRUST -->
+  <section class="section">
+    <div class="section-label">03 · Gold Points & Withdrawals</div>
+    <h2>Lower the Withdrawal Floor to Build Trust</h2>
+    <p>Currently members must accumulate 100 Gold Points (~$10) before withdrawing to USDT. For a new member completing their first few quests, that threshold feels far away — which hurts early trust and increases the chance they disengage before ever seeing a payout.</p>
+
+    <div class="cards">
+      <div class="card">
+        <div class="card-header">
+          <div class="icon icon-gold">💸</div>
+          <div>
+            <div class="card-title">Reduce minimum withdrawal to 50 pts ($5)</div>
+            <div class="card-tag">Trust · Retention</div>
+          </div>
+        </div>
+        <p>Lowering the floor from $10 to $5 lets new members reach their first payout sooner. The first successful withdrawal is the biggest trust signal a platform can give — it turns a skeptic into an advocate.</p>
+        <div class="fix-box">A member who has withdrawn once will almost always come back and do more quests. The cost of one $5 payout is smaller than the cost of losing an active member permanently.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ECONOMY REDESIGN -->
+  <section class="section">
+    <div class="section-label">04 · Points Economy</div>
+    <h2>Connect the Three Assets Into One Loop</h2>
+    <p>Right now, Gold Points, Creator Points, and Velora Token operate in separate silos. Members earn each independently but cannot move value between them. This limits how engaged members can get with the platform as a whole.</p>
+
+    <p>The proposal is simple: make the assets <strong>interconvertible</strong> in one direction, creating a closed economy that benefits both members and the platform.</p>
+
+    <div class="loop">
+      <div class="flow-title">Proposed Conversion Flow</div>
+      <div class="loop-row">
+        <div class="loop-node green">USDT</div>
+        <div class="loop-arrow">→</div>
+        <div class="loop-node green">VeloraX Token</div>
+      </div>
+      <div class="loop-row">
+        <div class="loop-arrow">↓</div>
+      </div>
+      <div class="loop-row">
+        <div class="loop-node gold">Gold Points</div>
+      </div>
+      <div class="loop-row">
+        <div class="loop-arrow">↓</div>
+      </div>
+      <div class="loop-row">
+        <div class="loop-node">Creator Points</div>
+      </div>
+      <div class="loop-row">
+        <div class="loop-arrow">↓</div>
+      </div>
+      <div class="loop-row">
+        <div class="loop-node">Launch Quests → Members Earn → Repeat</div>
+      </div>
+    </div>
+
+    <div class="cards" style="margin-top: 16px;">
+      <div class="card">
+        <div class="card-header">
+          <div class="icon icon-gold">🔄</div>
+          <div>
+            <div class="card-title">Gold Points purchasable with USDT or VeloraX Token</div>
+            <div class="card-tag">Economy</div>
+          </div>
+        </div>
+        <p>Creators who want to run more quests but haven't earned enough Gold Points can simply buy them. This creates direct revenue for VeloraX as a platform while giving creators flexibility.</p>
+        <div class="fix-box">VeloraX Token becomes a payment currency with real utility — creating buy pressure on the token before any formal launch.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="icon icon-purple">🎯</div>
+          <div>
+            <div class="card-title">Creator Points purchasable with Gold Points</div>
+            <div class="card-tag">Economy</div>
+          </div>
+        </div>
+        <p>Members who accumulate Gold Points from completing quests can convert them into Creator Points to launch their own quests. This turns top earners into platform contributors — they spend to grow their own audience on X while feeding more activity into the server.</p>
+        <div class="fix-box">This creates a natural upgrade path: new member → quest completer → quest creator. Each stage deepens commitment to the platform.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="icon icon-green">🪙</div>
+          <div>
+            <div class="card-title">Give Velora Token early utility now</div>
+            <div class="card-tag">Token Strategy</div>
+          </div>
+        </div>
+        <p>Velora Token appears to be positioning for a future launch. Before that launch, give it one clear use case: a discount on Gold Point purchases. Holders of Velora Token get a reduced rate when buying Gold Points.</p>
+        <div class="fix-box">This builds organic holding demand, rewards early community members, and creates a "why would I sell?" reason before any exchange listing.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- IMPACT SUMMARY -->
+  <section class="section">
+    <div class="section-label">05 · Summary</div>
+    <h2>What These Changes Unlock</h2>
+
+    <div class="highlight">
+      <h3>For Members</h3>
+      <ul>
+        <li>Cleaner server = faster onboarding = more active earners</li>
+        <li>Lower withdrawal floor = first payout sooner = higher trust</li>
+        <li>Gold → Creator Points conversion = natural growth path from earner to creator</li>
+        <li>Velora Token utility = reason to hold and accumulate early</li>
+      </ul>
+    </div>
+
+    <div class="highlight" style="margin-top: 12px; background: linear-gradient(135deg, rgba(245,200,66,0.06), rgba(61,219,160,0.06)); border-color: rgba(245,200,66,0.2);">
+      <h3 style="color: var(--gold);">For VeloraX as a Platform</h3>
+      <ul>
+        <li>Gold Point purchases = direct USDT revenue stream</li>
+        <li>VeloraX Token as payment currency = buy pressure before token launch</li>
+        <li>More active creators = more quests = more member engagement = server growth</li>
+        <li>Reduced churn from cleaner UX and faster first payouts</li>
+      </ul>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <div class="footer-name">Prepared by Qoded</div>
+    <div class="footer-handle">@qodedstuff · X · GitHub · TikTok</div>
+    <div class="footer-note">Full-Stack & Web3 Developer · DevRel · Community Mod · Technical Writer</div>
+    <div class="footer-note">Independent community analysis · Open to discussion with the VeloraX team</div>
+  </div>
+
+</main>
+</body>
+</html>
